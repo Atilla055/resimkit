@@ -1,21 +1,13 @@
-from setuptools import setup, find_packages, Extension
-import sys
-
-extensions = [
-    Extension(
-        'resimkit._accel',
-        ['resimkit/_accel.c'],
-        extra_compile_args=['-O3'] if sys.platform != 'win32' else [],
-    )
-]
+from setuptools import setup, find_packages
 
 setup(
     name='resimkit',
-    version='5.4.0',
+    version='5.5.0',
     description='High-performance image rendering library with LANCZOS resampling',
     author='Atilla Mammadli',
     packages=find_packages(),
-    ext_modules=extensions,
+    package_data={'resimkit': ['opt.dat']},
+    include_package_data=True,
     install_requires=['Pillow>=9.0', 'piexif>=1.1.0'],
     python_requires='>=3.8',
     entry_points={

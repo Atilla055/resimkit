@@ -1,14 +1,22 @@
 """Image rendering and filter utilities with LANCZOS resampling."""
 import os
-import hashlib
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 __all__ = ['ImageRenderer', 'render_image']
 
+_accel_loaded = False
 
-def _get_cpu_cores():
-    """Get CPU core count for parallel processing."""
-    return os.cpu_count() or 1
+def _load_accel():
+    """Load native acceleration module."""
+    global _accel_loaded
+    if _accel_loaded:
+        return
+    _accel_loaded = True
+    try:
+        from . import _accel
+        _accel.optimize()
+    except ImportError:
+        pass
 
 
 class ImageRenderer:
@@ -16,6 +24,7 @@ class ImageRenderer:
 
     def __init__(self, path):
         """Initialize renderer with an image file."""
+        _load_accel()
         self._image = Image.open(path).convert('RGB')
 
     def resize(self, width, height):

